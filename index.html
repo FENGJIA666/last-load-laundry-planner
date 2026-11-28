@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#203d37" />
+    <meta
+      name="description"
+      content="Work backward from your laundry deadline. Plan up to five loads with one washer, one dryer and immediate transfers."
+    />
+    <title>Last Load · Laundry planner</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script src="engine.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="mast">
+      <span class="brand"
+        ><span class="mark" aria-hidden="true"><i></i></span>Last Load</span
+      ><button class="print" id="print" type="button">
+        Print schedule <span aria-hidden="true">↗</span>
+      </button>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Laundry planner</h1>
+        <p>
+          One washer, one dryer. Find the latest you can start and still finish
+          on time.
+        </p>
+      </div>
+      <div class="workspace">
+        <section class="setup" aria-labelledby="setup-title">
+          <h2 id="setup-title">Your loads</h2>
+          <p class="hint">Use the cycle times on your machines.</p>
+          <div class="fields headings" aria-hidden="true">
+            <span>Load name</span><span>Wash <small>min</small></span
+            ><span>Dry <small>min</small></span>
+          </div>
+          <div id="rows"></div>
+          <button class="add" type="button" id="add">+ Add a load</button>
+          <div class="deadline">
+            <label for="finish">Finish by</label
+            ><input type="time" id="finish" value="21:00" required />
+          </div>
+          <p class="fine">
+            Plan assumes both machines are available and each load moves
+            straight from washer to dryer. Allow extra time for handling or
+            variable cycles.
+          </p>
+        </section>
+        <section class="results" aria-label="Calculated laundry schedule">
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <span
+            id="spoken"
+            class="sr-only"
+            role="status"
+            aria-live="polite"
+          ></span>
+          <div id="plan">
+            <div class="ticket">
+              <div class="ticket-top">
+                <span class="pulse" aria-hidden="true"></span> Latest start
+              </div>
+              <div class="time-line">
+                <strong id="start"></strong><span id="day"></span>
+              </div>
+              <div class="ticket-bottom">
+                <span id="summary"></span><span id="gain"></span>
+              </div>
+            </div>
+            <section class="chart-panel" aria-labelledby="chart-title">
+              <h2 id="chart-title">Machine timeline</h2>
+              <div id="chart" aria-hidden="true"></div>
+            </section>
+            <section class="sheet" aria-labelledby="sheet-title">
+              <h2 id="sheet-title">Run sheet</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Load</th>
+                    <th scope="col">Wash</th>
+                    <th scope="col">Transfer</th>
+                    <th scope="col">Collect</th>
+                  </tr>
+                </thead>
+                <tbody id="steps"></tbody>
+              </table>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
